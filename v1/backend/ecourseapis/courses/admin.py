@@ -1,6 +1,8 @@
 from django.contrib import admin
+from django.template.response import TemplateResponse
 from django.utils.safestring import mark_safe
 from courses.models import Category, Course, Lesson, Tag
+from django.urls import path
 
 from django import forms
 from ckeditor_uploader.widgets  import CKEditorUploadingWidget
@@ -30,7 +32,24 @@ class LessonAdmin(admin.ModelAdmin):
         }
 
 
-admin.site.register(Category)
-admin.site.register(Course)
-admin.site.register(Lesson, LessonAdmin)
-admin.site.register(Tag)
+class MyAdminSite(admin.AdminSite):
+    site_header = 'eCourseApp'
+
+    def get_urls(self):
+        return [
+            path('stats/', self.stats_view)
+        ] + super().get_urls()
+
+    def stats_view(self, request):
+        return TemplateResponse(request, 'admin/stats.html', {
+            'stats': 'test'
+        })
+
+
+admin_site = MyAdminSite()
+
+
+admin_site.register(Category)
+admin_site.register(Course)
+admin_site.register(Lesson, LessonAdmin)
+admin_site.register(Tag)
