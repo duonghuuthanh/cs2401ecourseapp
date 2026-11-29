@@ -1,7 +1,8 @@
 from django.contrib import admin
+from django.db.models import Count
 from django.template.response import TemplateResponse
 from django.utils.safestring import mark_safe
-from courses.models import Category, Course, Lesson, Tag
+from courses.models import Category, Course, Lesson, Tag, Comment
 from django.urls import path
 
 from django import forms
@@ -24,7 +25,7 @@ class LessonAdmin(admin.ModelAdmin):
     form = LessonForm
 
     def image_view(self, lesson):
-        return mark_safe(f'<img src="/static/{lesson.image.name}" width="200" />')
+        return mark_safe(f'<img src="{lesson.image.url}" width="200" />')
 
     class Media:
         css = {
@@ -41,15 +42,17 @@ class MyAdminSite(admin.AdminSite):
         ] + super().get_urls()
 
     def stats_view(self, request):
+        stats = Category.objects.annotate(count=Count('course__id')).values('id', 'name', 'count')
+
         return TemplateResponse(request, 'admin/stats.html', {
-            'stats': 'test'
+            'stats': stats
         })
 
 
 admin_site = MyAdminSite()
 
-
 admin_site.register(Category)
 admin_site.register(Course)
 admin_site.register(Lesson, LessonAdmin)
 admin_site.register(Tag)
+admin_site.register(Comment)
