@@ -8,7 +8,7 @@ Dự án này là một ứng dụng di động hỗ trợ học tập trực tu
 
 * **Backend:** **Python** kết hợp **Django REST Framework (DRF)** đóng vai trò xây dựng hệ thống API endpoints bảo mật, quản lý cơ sở dữ liệu và xử lý các logic nghiệp vụ.
 * **Frontend:** **React Native** giúp phát triển ứng dụng di động đa nền tảng (iOS & Android) với giao diện mượt mà và trải nghiệm người dùng tối ưu.
-* **Cơ sở dữ liệu:** **MySQL** (môi trường production) để lưu trữ thông tin người dùng, khóa học, bài học và tương tác.
+* **Cơ sở dữ liệu:** **MySQL** để lưu trữ thông tin người dùng, khóa học, bài học và tương tác.
 
 ---
 
