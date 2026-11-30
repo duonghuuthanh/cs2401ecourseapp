@@ -5,7 +5,45 @@
 
 <ul>
     {% for c in stats %}
-    <li>{{ c.name }}</li>
+    <li>{{c.id}} - {{ c.name }}: {{ c.count }}</li>
     {% endfor %}
 </ul>
+
+<div style="width: 40%">
+  <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let data = [];
+    let labels = [];
+
+    {% for c in stats %}
+    data.push({{ c.count }});
+    labels.push('{{ c.name }}')
+    {% endfor %}
+
+    window.onload = function() {
+        const ctx = document.getElementById('myChart');
+
+      new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '# Số lượng khóa học',
+            data: data,
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+</script>
 {% endblock %}
