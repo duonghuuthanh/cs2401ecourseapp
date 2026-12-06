@@ -43,6 +43,10 @@ class LessonDetailsSerializer(LessonSerializer):
         data = super().to_representation(instance)
         data['tags'] = TagSerializer(instance.tags, many=True).data
 
+        request = self.context.get('request')
+        if request and request.user and request.user.is_authenticated:
+            data['liked'] = instance.like_set.filter(active=True).exists()
+
         return data
 
 class SimpleUserSerializer(serializers.ModelSerializer):
