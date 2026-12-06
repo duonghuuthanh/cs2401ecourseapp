@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     'ckeditor',
     'ckeditor_uploader',
     'rest_framework',
-    'drf_yasg'
+    'drf_yasg',
+    'oauth2_provider'
 ]
 
 CKEDITOR_UPLOAD_PATH = "ckeditors/lessons/"
@@ -78,6 +79,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ecourseapis.wsgi.application'
 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    )
+}
 
 import cloudinary.api
 cloudinary.config(
@@ -150,3 +156,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+CLIENT_ID = 'mzvq6IstjnvPgWs5lWbhL8NeosdJcEs7SCFluWYc'
+CLIENT_SECRET = '73eCNpXZKi0mXZpzuaKiPMSSgsyZY0TNK0J5uHVbJxBBkOjQ7VenJkAW1gdXBjEaH7OAfdJ2pmuTviJwPfyQqGSigxcYxvlpHesjRNj4tk044qiX5J2CMsr1Sxzar2gT'
