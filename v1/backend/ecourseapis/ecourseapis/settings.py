@@ -28,7 +28,7 @@ SECRET_KEY = 'django-insecure-tqtzos!qd(%vm405g#7!jl54642ok%0_5(+976l4sk8l6v8gee
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['ten-service.onrender.com']
 
 
 # Application definition
@@ -51,9 +51,12 @@ INSTALLED_APPS = [
 
 CKEDITOR_UPLOAD_PATH = "ckeditors/lessons/"
 
+DEBUG = False
+
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
