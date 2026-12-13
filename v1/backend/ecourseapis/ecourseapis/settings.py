@@ -117,8 +117,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'coursedb',
-        'USER': '4F2o29zxA3jz9Qd.root',
-        'PASSWORD': 'V9IASExZfv0pc5pc',
+        'USER': 'SgvfQoaCed9Eqei.root',
+        'PASSWORD': 'sXZ7jjmYsXPSd8ge',
         'PORT': '4000',
         'HOST': 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com' # mặc định localhost
     }
