@@ -9,6 +9,13 @@ class CategorySerializer(serializers.ModelSerializer):
 
 
 class CourseSerializer(serializers.ModelSerializer):
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if instance.image:
+            data['image'] = instance.image.url
+
+        return data
+        
     class Meta:
         model = Course
         fields = ['id', 'subject', 'image', 'created_date', 'image', 'category_id']
