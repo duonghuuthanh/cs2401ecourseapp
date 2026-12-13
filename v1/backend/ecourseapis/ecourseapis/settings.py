@@ -19,7 +19,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 MEDIA_ROOT = '%s/courses/static/' % BASE_DIR
 
-CSRF_TRUSTED_ORIGINS = ['https://onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://cs2401ecourseapp.onrender.com']
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 STATIC_URL = "static/"
 
@@ -34,7 +36,7 @@ SECRET_KEY = 'django-insecure-tqtzos!qd(%vm405g#7!jl54642ok%0_5(+976l4sk8l6v8gee
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['ten-service.onrender.com', 'https://onrender.com', '.onrender.com']
+ALLOWED_HOSTS = ['ten-service.onrender.com', 'https://onrender.com', '.onrender.com', 'cs2401ecourseapp.onrender.com']
 
 
 # Application definition
