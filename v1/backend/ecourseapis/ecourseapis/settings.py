@@ -28,7 +28,7 @@ SECRET_KEY = 'django-insecure-tqtzos!qd(%vm405g#7!jl54642ok%0_5(+976l4sk8l6v8gee
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['ten-service.onrender.com']
+ALLOWED_HOSTS = ['ten-service.onrender.com', 'https://onrender.com', '.onrender.com']
 
 
 # Application definition
