@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 MEDIA_ROOT = '%s/courses/static/' % BASE_DIR
 
-CSRF_TRUSTED_ORIGINS = ['https://cs2401ecourseapp.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://cs2401ecourseapp.onrender.com', 'https://onrender.com']
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
