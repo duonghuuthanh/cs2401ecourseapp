@@ -41,22 +41,55 @@ class LessonDetailSerializer(LessonSerializer):
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
-
         data['tags'] = TagSerializer(instance.tags, many=True).data
+
+        request = self.context.get('request')
+        if request and request.user and request.user.is_authenticated:
+            data['liked'] = instance.like_set.filter(user=request.user, active=True).exists()
 
         return data
 
-
-class UserSerializer(serializers.ModelSerializer):
+class SimpleUserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'first_name', 'last_name', 'username']
+        fields = ['first_name', 'last_name', 'email']
+
+
+class UserSerializer(SimpleUserSerializer):
+    def create(self, validated_data):
+        u = User(**validated_data)
+        u.set_password(u.password)
+        u.save()
+
+        return u
+
+    class Meta:
+        model = SimpleUserSerializer.Meta.model
+        fields = SimpleUserSerializer.Meta.fields + ['id', 'username', 'password', 'avatar']
+        extra_kwargs = {
+            'password': {
+                'write_only': True
+            }
+        }
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        if instance.avatar:
+            data['avatar'] = instance.avatar.url
+
+        return data
 
 
 class CommentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Comment
-        fields = ['id', 'content', 'created_date', 'user']
+        fields = ['id', 'content', 'created_date', 'user', 'lesson']
+        extra_kwargs = {
+            'lesson': {
+                'write_only': True
+            }
+        }
 
     def to_representation(self, instance):
         data = super().to_representation(instance)

@@ -45,7 +45,9 @@ INSTALLED_APPS = [
     'ckeditor',
     'ckeditor_uploader',
     'rest_framework',
-    'drf_yasg'
+    'drf_yasg',
+    'oauth2_provider',
+    'corsheaders'
 ]
 
 
@@ -62,6 +64,7 @@ CKEDITOR_UPLOAD_PATH = "ckeditors/lessons/"
 AUTH_USER_MODEL = 'courses.User'
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -70,6 +73,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = 'ecourseapis.urls'
 
@@ -87,6 +92,12 @@ TEMPLATES = [
         },
     },
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    )
+}
 
 WSGI_APPLICATION = 'ecourseapis.wsgi.application'
 
@@ -152,3 +163,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+CLIENT_ID = 'OQcBatVQ843sBv5nhY93y2CPsuqmXp0MhTIsXCYX'
+CLIENT_SECRET = 'bYPQrRvIOqRys0wbeGG2gLVEk5ucmRR0FPfGV8vPtpWgLL3RvnoQBhqvgLVnNAVaDzOaMtFmZq3C14K31l3vZwieflmgS9l9cHTyY9grA8zqwEOlBbVObichZITVkj7I'
