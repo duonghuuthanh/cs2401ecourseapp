@@ -1,5 +1,8 @@
-echo "=== cài đặt thư viện từ requirements.txt ==="
+echo "=== cài đặt thư viện từ requirements.txt... ==="
 pip install -r requirements.txt
+
+echo "=== Collecting static files... ==="
+python manage.py collectstatic --no-input
 
 echo "=== Thực thi migrate cơ sở dữ liệu ==="
 python manage.py migrate
