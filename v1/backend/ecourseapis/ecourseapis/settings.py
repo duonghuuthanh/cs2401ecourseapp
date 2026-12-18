@@ -122,11 +122,11 @@ cloudinary.config(
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'coursedb',
-        'USER': '3omZrPKyoLuqbfc.root',
-        'PASSWORD': 'fLz3CjPPbBsXqN43',
-        'HOST': 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com', # mặc định localhost
-        'PORT': '4000'
+        'NAME': 'main',
+        'USER': 'u_53sqx0c6ol',
+        'PASSWORD': 'xK6zMrT86wmGR4BSluPLXRSPDou7wxGs',
+        'HOST': 'coursedb-tk4aa3.db.enzonic.com', # mặc định localhost
+        'PORT': '3306'
     }
 }
 
