@@ -41,7 +41,7 @@ if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://cs2401ecourseapp.onrender.com',
+    'https://cs2401ecourseapp-om08.onrender.com',
 ]
 
 SECURE_PROXY_SSL_HEADER = (
